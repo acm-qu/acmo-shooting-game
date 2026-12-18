@@ -5,7 +5,9 @@ using UnityEngine.InputSystem;
 
 // Up/Down arrows: drive forward/backward.
 // Left/Right arrows: rotate the robot around its own vertical (Y) axis.
-// Also sets the speed of each TrackLoop so the cleats run while the robot moves.
+// Each track's speed follows the keys through an overdamped spring (smooth, no overshoot);
+// the body's motion comes from the two track speeds, like a real tank.
+// The head lags behind the body's turning through an underdamped spring (overshoots, then settles).
 public class TankDrive : MonoBehaviour
 {
     [Header("Tracks")]
@@ -18,7 +20,49 @@ public class TankDrive : MonoBehaviour
     public float moveSpeed = 2f;            // units per second
     public float turnSpeed = 90f;           // degrees per second
     public Vector3 forwardDirection = Vector3.forward; // which local axis is the robot's front
-    public Transform rotationCenter;        // optional: empty object at the robot's middle, so he spins in place
+
+    [Header("Track spring (overdamped)")]
+    public float trackFrequency = 12f;      // rad/s: higher = reaches full speed sooner
+    [Range(1.01f, 4f)] public float trackDamping = 1.3f;
+
+    [Header("Head spring (underdamped)")]
+    // names of the head meshes inside the body model; they turn together around their shared center
+    public string[] headParts = { "ACMO_Body.051", "ACMO_Body.036" };
+    public float headFrequency = 14f;       // rad/s: higher = faster wobble
+    [Range(0.05f, 0.99f)] public float headDamping = 0.35f; // lower = more wobble
+
+    Spring left, right, headYaw;
+    float bodyYaw;                          // total degrees turned, unwrapped so the head spring never jumps at 360
+
+    Transform[] head;
+    Vector3[] headRestPos, headPivot;       // in each part's parent space
+    Quaternion[] headRestRot;
+
+    void Start()
+    {
+        var found = new System.Collections.Generic.List<Transform>();
+        foreach (Transform t in GetComponentsInChildren<Transform>(true))
+            if (System.Array.IndexOf(headParts, t.name) >= 0) found.Add(t);
+        if (found.Count != headParts.Length)
+            Debug.LogWarning($"TankDrive: found {found.Count} of {headParts.Length} head parts", this);
+        head = found.ToArray();
+        if (head.Length == 0) return;
+
+        // shared vertical axis through the middle of the head, so the parts never split apart
+        Bounds b = new Bounds(head[0].position, Vector3.zero);
+        foreach (Transform t in head)
+            foreach (Renderer r in t.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds);
+
+        headRestPos = new Vector3[head.Length];
+        headRestRot = new Quaternion[head.Length];
+        headPivot = new Vector3[head.Length];
+        for (int i = 0; i < head.Length; i++)
+        {
+            headRestPos[i] = head[i].localPosition;
+            headRestRot[i] = head[i].localRotation;
+            headPivot[i] = head[i].parent.InverseTransformPoint(b.center);
+        }
+    }
 
     void Update()
     {
@@ -41,19 +85,39 @@ public class TankDrive : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftArrow)) turn -= 1f;
 #endif
 
-        // drive forward / backward along the robot's front direction
+        float dt = Time.deltaTime;
+
+        // turning right makes the left track faster
+        left.Step(forward + turn, trackFrequency, trackDamping, dt);
+        right.Step(forward - turn, trackFrequency, trackDamping, dt);
+
+        // body motion from the smoothed tracks: average = drive, difference = turn
+        float drive = (left.x + right.x) * 0.5f;
+        float spin = (left.x - right.x) * 0.5f;
+
         Vector3 dir = transform.TransformDirection(forwardDirection.normalized);
-        transform.position += dir * forward * moveSpeed * Time.deltaTime;
+        transform.position += dir * drive * moveSpeed * dt;
 
-        // rotate around the robot's own Y axis (around the center point if one is set)
-        Vector3 center = rotationCenter != null ? rotationCenter.position : transform.position;
-        transform.RotateAround(center, transform.up, turn * turnSpeed * Time.deltaTime);
+        float turnDegrees = spin * turnSpeed * dt;
+        transform.Rotate(0f, turnDegrees, 0f); // the prefab's pivot is the robot's middle, so it spins in place
+        bodyYaw += turnDegrees;
 
-        // each track runs at its own speed: turning right makes the left track faster
-        float left = Mathf.Clamp(forward + turn, -1f, 1f) * moveSpeed;
-        float right = Mathf.Clamp(forward - turn, -1f, 1f) * moveSpeed;
+        float l = Mathf.Clamp(left.x, -1f, 1f) * moveSpeed;
+        float r = Mathf.Clamp(right.x, -1f, 1f) * moveSpeed;
+        if (leftTrack != null) leftTrack.speed = invertLeftTrack ? -l : l;
+        if (rightTrack != null) rightTrack.speed = invertRightTrack ? -r : r;
 
-        if (leftTrack != null) leftTrack.speed = invertLeftTrack ? -left : left;
-        if (rightTrack != null) rightTrack.speed = invertRightTrack ? -right : right;
+        if (head.Length > 0)
+        {
+            // the head's own heading chases the body's heading; the gap is applied as a twist around the head's center
+            headYaw.Step(bodyYaw, headFrequency, headDamping, dt);
+            float lag = headYaw.x - bodyYaw;
+            for (int i = 0; i < head.Length; i++)
+            {
+                Quaternion q = Quaternion.AngleAxis(lag, head[i].parent.InverseTransformDirection(transform.up));
+                head[i].localPosition = headPivot[i] + q * (headRestPos[i] - headPivot[i]);
+                head[i].localRotation = q * headRestRot[i];
+            }
+        }
     }
 }

@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 46700567551712581}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.96603, y: 0, z: -2.21962}
+  m_LocalPosition: {x: 0, y: 0, z: -0.045}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -112,7 +112,7 @@ Transform:
   m_GameObject: {fileID: 2575000885476045391}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.96603, y: 0, z: -2.21962}
+  m_LocalPosition: {x: 0, y: 0, z: -0.045}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -167,7 +167,7 @@ Transform:
   m_GameObject: {fileID: 2913814855768950414}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.96603, y: -0, z: 2.21962}
+  m_LocalPosition: {x: 0, y: 0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -198,7 +198,13 @@ MonoBehaviour:
   moveSpeed: 2
   turnSpeed: 90
   forwardDirection: {x: 0, y: 0, z: 1}
-  rotationCenter: {fileID: 1328239199035175115}
+  trackFrequency: 12
+  trackDamping: 1.3
+  headParts:
+  - ACMO_Body.051
+  - ACMO_Body.036
+  headFrequency: 14
+  headDamping: 0.35
 --- !u!1 &4149243097211451769
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,7 +261,7 @@ Transform:
   m_GameObject: {fileID: 5676418059907048479}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.963, y: 0.085, z: -2.23}
+  m_LocalPosition: {x: 0, y: 0.085, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -395,7 +401,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: dd8e1a1e596f57b45a89acf6140ac32f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.96352
+      value: 0.00251
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd8e1a1e596f57b45a89acf6140ac32f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -403,7 +409,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd8e1a1e596f57b45a89acf6140ac32f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.22694
+      value: -0.05232
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd8e1a1e596f57b45a89acf6140ac32f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -462,7 +468,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 16508ff37dfa59e44a4e8a7a84a55dde, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.96603
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 16508ff37dfa59e44a4e8a7a84a55dde, type: 3}
       propertyPath: m_LocalPosition.y
@@ -470,7 +476,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 16508ff37dfa59e44a4e8a7a84a55dde, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.21962
+      value: -0.045
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 16508ff37dfa59e44a4e8a7a84a55dde, type: 3}
       propertyPath: m_LocalRotation.w
@@ -524,7 +530,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: dd8e1a1e596f57b45a89acf6140ac32f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.96352
+      value: 0.00251
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd8e1a1e596f57b45a89acf6140ac32f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -532,7 +538,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd8e1a1e596f57b45a89acf6140ac32f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.22694
+      value: -0.05232
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd8e1a1e596f57b45a89acf6140ac32f, type: 3}
       propertyPath: m_LocalRotation.w
