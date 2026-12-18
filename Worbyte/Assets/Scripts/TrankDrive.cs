@@ -66,6 +66,13 @@ public class TankDrive : MonoBehaviour
         }
     }
 
+    // Skips the head's spring, for when it has to face the aim right now
+    public void SnapHeadToAim()
+    {
+        headYaw.x = bodyYaw + aimAngle;
+        headYaw.v = 0f;
+    }
+
     void Update()
     {
         float forward = 0f;
