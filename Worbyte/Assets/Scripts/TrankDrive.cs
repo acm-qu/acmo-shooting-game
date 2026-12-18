@@ -31,6 +31,8 @@ public class TankDrive : MonoBehaviour
     public float headFrequency = 14f;       // rad/s: higher = faster wobble
     [Range(0.05f, 0.99f)] public float headDamping = 0.35f; // lower = more wobble
 
+    [System.NonSerialized] public float aimAngle; // where the head should point, in degrees from the body's front
+
     Spring left, right, headYaw;
     float bodyYaw;                          // total degrees turned, unwrapped so the head spring never jumps at 360
 
@@ -109,8 +111,8 @@ public class TankDrive : MonoBehaviour
 
         if (head.Length > 0)
         {
-            // the head's own heading chases the body's heading; the gap is applied as a twist around the head's center
-            headYaw.Step(bodyYaw, headFrequency, headDamping, dt);
+            // the head's own heading chases the body's heading plus the aim; the gap is applied as a twist around the head's center
+            headYaw.Step(bodyYaw + aimAngle, headFrequency, headDamping, dt);
             float lag = headYaw.x - bodyYaw;
             for (int i = 0; i < head.Length; i++)
             {
