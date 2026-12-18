@@ -71,8 +71,8 @@ public class PlayerShooter : MonoBehaviour
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
         {
             end = hit.point;
-            var bug = hit.collider.GetComponentInParent<BugChaser>();
-            if (bug != null) Destroy(bug.gameObject);
+            var bug = hit.collider.GetComponentInParent<BugDeath>();
+            if (bug != null) bug.Die();
         }
 
         beam.Fire(end);
