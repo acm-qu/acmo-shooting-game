@@ -244,6 +244,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ACMO
       objectReference: {fileID: 0}
+    - target: {fileID: 2913814855768950414, guid: ca1c465449e6bb24abea24eb238cbc2d, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3820695094360994447, guid: ca1c465449e6bb24abea24eb238cbc2d, type: 3}
       propertyPath: moveSpeed
       value: 6
@@ -254,7 +258,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6953775709200726362, guid: ca1c465449e6bb24abea24eb238cbc2d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 6953775709200726362, guid: ca1c465449e6bb24abea24eb238cbc2d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -347,7 +351,7 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.4, z: 0}
+  m_Center: {x: 0, y: 0.6, z: 0}
 --- !u!1 &177517612
 GameObject:
   m_ObjectHideFlags: 0
@@ -981,7 +985,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 77
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
