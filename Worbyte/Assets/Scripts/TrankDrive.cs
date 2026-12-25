@@ -38,8 +38,12 @@ public class TankDrive : MonoBehaviour
     Vector3[] headRestPos, headPivot;       // in each part's parent space
     Quaternion[] headRestRot;
 
+    CharacterController controller;
+
     void Start()
     {
+        controller = GetComponent<CharacterController>();
+
         var found = new System.Collections.Generic.List<Transform>();
         foreach (Transform t in GetComponentsInChildren<Transform>(true))
             if (System.Array.IndexOf(headParts, t.name) >= 0) found.Add(t);
@@ -96,7 +100,11 @@ public class TankDrive : MonoBehaviour
         float spin = (left.x - right.x) * 0.5f;
 
         Vector3 dir = transform.TransformDirection(forwardDirection.normalized);
-        transform.position += dir * drive * moveSpeed * dt;
+        Vector3 move = dir * drive * moveSpeed * dt;
+        if (controller != null)
+            controller.Move(move);          // stops at walls and obstacles
+        else
+            transform.position += move;     // no CharacterController: passes through everything
 
         float turnDegrees = spin * turnSpeed * dt;
         transform.Rotate(0f, turnDegrees, 0f); // the prefab's pivot is the robot's middle, so it spins in place
