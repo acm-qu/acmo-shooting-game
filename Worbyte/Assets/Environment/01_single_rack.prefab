@@ -71,6 +71,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9a5edd379282a224898c2c3d30b2b11d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 977845252470390681}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9a5edd379282a224898c2c3d30b2b11d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1318402416101612212}
   m_SourcePrefab: {fileID: 100100000, guid: 9a5edd379282a224898c2c3d30b2b11d, type: 3}
 --- !u!1 &1004320533545180902 stripped
 GameObject:
@@ -92,3 +95,24 @@ MonoBehaviour:
   yellowChance: 0.12
   redChance: 0.05
   offChance: 0.08
+--- !u!65 &1318402416101612212
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1004320533545180902}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.76, y: 1.6, z: 0.71999997}
+  m_Center: {x: 0.047186017, y: 0.8, z: -0.173489}
