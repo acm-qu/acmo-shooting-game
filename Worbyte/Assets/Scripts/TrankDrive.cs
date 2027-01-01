@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 #endif
 
-// Up/Down arrows: drive forward/backward.
-// Left/Right arrows: rotate the robot around its own vertical (Y) axis.
+// W/S or Up/Down arrows: drive forward/backward.
+// A/D or Left/Right arrows: rotate the robot around its own vertical (Y) axis.
 // Each track's speed follows the keys through an overdamped spring (smooth, no overshoot);
 // the body's motion comes from the two track speeds, like a real tank.
 // The head lags behind the body's turning through an underdamped spring (overshoots, then settles).
@@ -86,16 +86,16 @@ public class TankDrive : MonoBehaviour
         Keyboard k = Keyboard.current;
         if (k != null)
         {
-            if (k.upArrowKey.isPressed) forward += 1f;
-            if (k.downArrowKey.isPressed) forward -= 1f;
-            if (k.rightArrowKey.isPressed) turn += 1f;
-            if (k.leftArrowKey.isPressed) turn -= 1f;
+            if (k.upArrowKey.isPressed || k.wKey.isPressed) forward += 1f;
+            if (k.downArrowKey.isPressed || k.sKey.isPressed) forward -= 1f;
+            if (k.rightArrowKey.isPressed || k.dKey.isPressed) turn += 1f;
+            if (k.leftArrowKey.isPressed || k.aKey.isPressed) turn -= 1f;
         }
 #else
-        if (Input.GetKey(KeyCode.UpArrow)) forward += 1f;
-        if (Input.GetKey(KeyCode.DownArrow)) forward -= 1f;
-        if (Input.GetKey(KeyCode.RightArrow)) turn += 1f;
-        if (Input.GetKey(KeyCode.LeftArrow)) turn -= 1f;
+        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) forward += 1f;
+        if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) forward -= 1f;
+        if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) turn += 1f;
+        if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) turn -= 1f;
 #endif
 
         float dt = Time.deltaTime;
