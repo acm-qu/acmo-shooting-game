@@ -52,6 +52,7 @@ public class WordHUD : MonoBehaviour
         game.OnChanged += Refresh;
         game.OnParsed += ShowParsed;
         game.OnWrongLetter += ShowWrong;
+        game.OnCleared += ShowCleared;
         game.OnIgnored += ShowIgnored;
         game.OnWon += ShowWin;
         Refresh();
@@ -91,6 +92,7 @@ public class WordHUD : MonoBehaviour
     private static string Printable(char c) => c > ' ' && c <= '~' ? $"<noparse>{c}</noparse>" : "--";
 
     private void ShowParsed(char letter) => ShowMessage($"PARSED: {letter}", Cyan);
+    private void ShowCleared() => ShowMessage("CLEARED", Magenta);
     private void ShowIgnored(string reason) => ShowMessage(reason, Color.white);
 
     private void ShowWrong(char letter)

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 // The rules of the word game: bits fill a bar of 8, a Parse bug turns them into a letter,
-// and spelling the target word wins the level.
+// a Clear bug empties them, and spelling the target word wins the level.
 public class WordGame : MonoBehaviour
 {
     public const int BitCount = 8;
@@ -22,6 +22,7 @@ public class WordGame : MonoBehaviour
     public event Action OnChanged;
     public event Action<char> OnParsed;      // a correct letter
     public event Action<char> OnWrongLetter;
+    public event Action OnCleared;
     public event Action<string> OnIgnored;   // the kill did nothing, and why
     public event Action OnWon;
 
@@ -37,6 +38,7 @@ public class WordGame : MonoBehaviour
             case BugKind.Zero: AddBit('0'); break;
             case BugKind.One: AddBit('1'); break;
             case BugKind.Parse: Parse(); break;
+            case BugKind.Clear: Clear(); break;
         }
     }
 
@@ -68,5 +70,12 @@ public class WordGame : MonoBehaviour
         if (correct) OnParsed?.Invoke(letter);
         else OnWrongLetter?.Invoke(letter);
         if (IsWon) OnWon?.Invoke();
+    }
+
+    private void Clear()
+    {
+        Bits = "";
+        OnChanged?.Invoke();
+        OnCleared?.Invoke();
     }
 }
