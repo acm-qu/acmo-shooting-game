@@ -2,10 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// What a bug carries on its screen, and so what killing it does
+public enum BugKind { Zero, One, Parse, Clear }
+
 // Death animation for a shot bug: flashes white, breaks into its own parts while its digit floats up,
 // crumbles into cubes, and leaves a scorch mark that fades away.
 public class BugDeath : MonoBehaviour
 {
+    public static event System.Action<BugKind> OnKilled; // shot by the player, not when a bug hits ACMO
+
+    [SerializeField] private BugKind kind;
     [SerializeField] private Renderer digit;
     [SerializeField] private Renderer scorch;         // hidden until the bug dies
     [SerializeField] private Material effectMaterial; // unlit and transparent, tinted per renderer
@@ -63,6 +69,7 @@ public class BugDeath : MonoBehaviour
         GetComponent<BugChaser>().enabled = false;
         foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
         StartCoroutine(Animate());
+        OnKilled?.Invoke(kind);
     }
 
     private IEnumerator Animate()
