@@ -1,0 +1,168 @@
+newmtl P04_dark
+Kd 0.141 0.157 0.204
+illum 1
+
+newmtl P04_body
+Kd 0.251 0.275 0.337
+illum 1
+
+newmtl P04_lt
+Kd 0.439 0.467 0.533
+illum 1
+
+newmtl P04_screen
+Kd 0.094 0.125 0.188
+illum 1
+
+newmtl P04_metal
+Kd 0.588 0.608 0.659
+illum 1
+
+newmtl P04_Light_01
+Kd 0.941 0.667 0.196
+illum 1
+
+newmtl P04_Light_02
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_03
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_04
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_05
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_06
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_07
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_08
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_09
+Kd 0.941 0.667 0.196
+illum 1
+
+newmtl P04_Light_10
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_11
+Kd 0.941 0.667 0.196
+illum 1
+
+newmtl P04_Light_12
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_13
+Kd 0.941 0.667 0.196
+illum 1
+
+newmtl P04_Light_14
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_15
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_16
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_17
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_18
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_19
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_20
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_21
+Kd 0.941 0.667 0.196
+illum 1
+
+newmtl P04_Light_22
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_23
+Kd 0.941 0.667 0.196
+illum 1
+
+newmtl P04_Light_24
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_25
+Kd 0.941 0.667 0.196
+illum 1
+
+newmtl P04_Light_26
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_27
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_28
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_29
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Light_30
+Kd 0.275 0.863 0.353
+illum 1
+
+newmtl P04_Wire_01
+Kd 0.765 0.784 0.831
+illum 1
+
+newmtl P04_Wire_02
+Kd 0.765 0.784 0.831
+illum 1
+
+newmtl P04_Wire_03
+Kd 0.765 0.784 0.831
+illum 1
+
+newmtl P04_Wire_04
+Kd 0.765 0.784 0.831
+illum 1
+
+newmtl P04_Wire_05
+Kd 0.765 0.784 0.831
+illum 1
+
+newmtl P04_Wire_06
+Kd 0.765 0.784 0.831
+illum 1
+
+newmtl P04_Wire_07
+Kd 0.765 0.784 0.831
+illum 1
+
