@@ -76,7 +76,7 @@ public class BugChaser : MonoBehaviour, ISpeedScalable
         }
 
         // the wall is gone, e.g. its chunk was removed
-        if (!HitsWall(-wallNormal, step + BodyRadius, out normal))
+        if (!HitsWall(-wallNormal, step + BodyRadius * transform.localScale.x, out normal))
         {
             wallNormal = Vector3.zero;
             return blocked ? Vector3.zero : straight;
@@ -95,8 +95,9 @@ public class BugChaser : MonoBehaviour, ISpeedScalable
     private bool HitsWall(Vector3 direction, float distance, out Vector3 normal)
     {
         normal = Vector3.zero;
-        Vector3 body = transform.position + Vector3.up * BodyHeight;
-        if (!Physics.SphereCast(body, BodyRadius, direction, out RaycastHit hit, distance,
+        float size = transform.localScale.x; // Parse and Clear bugs are bigger
+        Vector3 body = transform.position + Vector3.up * (BodyHeight * size);
+        if (!Physics.SphereCast(body, BodyRadius * size, direction, out RaycastHit hit, distance,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return false;
         if (hit.collider.GetComponentInParent<PlayerHealth>() != null) return false;
 
