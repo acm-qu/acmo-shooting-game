@@ -1,0 +1,12 @@
+newmtl P06_metal
+Kd 0.588 0.608 0.659
+illum 1
+
+newmtl P06_body
+Kd 0.251 0.275 0.337
+illum 1
+
+newmtl P06_cable
+Kd 0.188 0.212 0.267
+illum 1
+

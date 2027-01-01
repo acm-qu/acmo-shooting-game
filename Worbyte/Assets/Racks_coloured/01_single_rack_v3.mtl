@@ -1,0 +1,152 @@
+newmtl 01_RackBody
+Kd 0.2745 0.2902 0.3451
+illum 1
+
+newmtl 01_RackDark
+Kd 0.1412 0.1529 0.1961
+illum 1
+
+newmtl 01_ServerGrey
+Kd 0.3608 0.3765 0.4235
+illum 1
+
+newmtl 01_Light_001
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_002
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_003
+Kd 0.9608 0.7255 0.1569
+illum 1
+
+newmtl 01_Light_004
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_005
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_006
+Kd 0.9608 0.7255 0.1569
+illum 1
+
+newmtl 01_Light_007
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_008
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_009
+Kd 0.9608 0.7255 0.1569
+illum 1
+
+newmtl 01_Light_010
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_011
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_012
+Kd 0.9608 0.7255 0.1569
+illum 1
+
+newmtl 01_Light_013
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_014
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_015
+Kd 0.9608 0.7255 0.1569
+illum 1
+
+newmtl 01_Light_016
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_017
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_018
+Kd 0.9608 0.7255 0.1569
+illum 1
+
+newmtl 01_Light_019
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_020
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Light_021
+Kd 0.9608 0.7255 0.1569
+illum 1
+
+newmtl 01_Light_022
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Wire_01
+Kd 0.7843 0.7922 0.8235
+illum 1
+
+newmtl 01_Light_023
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Wire_02
+Kd 0.5098 0.5255 0.5686
+illum 1
+
+newmtl 01_Light_024
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Wire_03
+Kd 0.7843 0.7922 0.8235
+illum 1
+
+newmtl 01_Light_025
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Wire_04
+Kd 0.5098 0.5255 0.5686
+illum 1
+
+newmtl 01_Light_026
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Wire_05
+Kd 0.7843 0.7922 0.8235
+illum 1
+
+newmtl 01_Light_027
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Wire_06
+Kd 0.5098 0.5255 0.5686
+illum 1
+
+newmtl 01_Light_028
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 01_Wire_07
+Kd 0.7843 0.7922 0.8235
+illum 1
+

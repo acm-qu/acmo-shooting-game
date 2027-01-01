@@ -1,0 +1,24 @@
+newmtl RackBody
+Kd 0.275 0.290 0.345
+illum 1
+
+newmtl RackDark
+Kd 0.141 0.153 0.196
+illum 1
+
+newmtl ServerGrey
+Kd 0.361 0.376 0.424
+illum 1
+
+newmtl LED_Green
+Kd 0.275 0.902 0.353
+illum 1
+
+newmtl Cable_White
+Kd 0.784 0.792 0.824
+illum 1
+
+newmtl Metal
+Kd 0.510 0.525 0.569
+illum 1
+

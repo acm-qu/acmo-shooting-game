@@ -1,0 +1,12 @@
+newmtl Crate_Large_wood
+Kd 0.690 0.557 0.431
+illum 1
+
+newmtl Crate_Large_wood2
+Kd 0.502 0.392 0.314
+illum 1
+
+newmtl Crate_Large_dark
+Kd 0.141 0.157 0.204
+illum 1
+

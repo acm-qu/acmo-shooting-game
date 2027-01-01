@@ -1,0 +1,36 @@
+newmtl 07_RackBody
+Kd 0.2745 0.2902 0.3451
+illum 1
+
+newmtl 07_RackDark
+Kd 0.1412 0.1529 0.1961
+illum 1
+
+newmtl 07_ServerGrey
+Kd 0.3608 0.3765 0.4235
+illum 1
+
+newmtl 07_Light_001
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 07_Light_002
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 07_Light_003
+Kd 0.9608 0.7255 0.1569
+illum 1
+
+newmtl 07_Light_004
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 07_Light_005
+Kd 0.2745 0.9020 0.3529
+illum 1
+
+newmtl 07_Light_006
+Kd 0.9608 0.7255 0.1569
+illum 1
+

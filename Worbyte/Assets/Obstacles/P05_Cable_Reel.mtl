@@ -1,0 +1,16 @@
+newmtl P05_wood
+Kd 0.690 0.557 0.431
+illum 1
+
+newmtl P05_wood2
+Kd 0.502 0.392 0.314
+illum 1
+
+newmtl P05_cable
+Kd 0.188 0.212 0.267
+illum 1
+
+newmtl P05_dark
+Kd 0.141 0.157 0.204
+illum 1
+
